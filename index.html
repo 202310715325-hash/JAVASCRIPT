@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contoh JavaScript dalam HTML</title>
+</head>
+<body>
+  <h1>Contoh JavaScript dalam 1 File HTML</h1>
+  <p>Hasil perhitungan akan ditampilkan di halaman dan di konsol browser.</p>
+
+  <div id="hasil"></div>
+
+  <script>
+    // Fungsi untuk menghitung luas persegi.
+    // Parameter: sisi (panjang sisi persegi).
+    function hitungLuasPersegi(sisi) {
+      return sisi * sisi;
+    }
+
+    // Fungsi untuk menghitung luas persegi panjang.
+    // Parameter: panjang dan lebar.
+    function hitungLuasPersegiPanjang(panjang, lebar) {
+      return panjang * lebar;
+    }
+
+    // Fungsi untuk menghitung volume balok.
+    // Parameter: panjang, lebar, dan tinggi.
+    function hitungVolumeBalok(panjang, lebar, tinggi) {
+      return panjang * lebar * tinggi;
+    }
+
+    // Contoh pemanggilan fungsi dengan nilai bebas.
+    const sisi = 7;           // nilai sisi persegi
+    const panjang = 10;       // nilai panjang persegi panjang dan balok
+    const lebar = 4;          // nilai lebar persegi panjang dan balok
+    const tinggi = 5;         // nilai tinggi balok
+
+    // Menyimpan hasil perhitungan ke variabel.
+    const luasPersegi = hitungLuasPersegi(sisi);
+    const luasPersegiPanjang = hitungLuasPersegiPanjang(panjang, lebar);
+    const volumeBalok = hitungVolumeBalok(panjang, lebar, tinggi);
+
+    // Teks hasil untuk ditampilkan di halaman.
+    const hasilText = `Luas persegi dengan sisi ${sisi} adalah: ${luasPersegi}<br>
+Luas persegi panjang ${panjang} x ${lebar} adalah: ${luasPersegiPanjang}<br>
+Volume balok ${panjang} x ${lebar} x ${tinggi} adalah: ${volumeBalok}`;
+
+    // Menampilkan hasil perhitungan di halaman HTML.
+    document.getElementById('hasil').innerHTML = hasilText;
+
+    // Menampilkan hasil perhitungan di konsol.
+    console.log('Luas persegi dengan sisi', sisi, 'adalah:', luasPersegi);
+    console.log('Luas persegi panjang', panjang, 'x', lebar, 'adalah:', luasPersegiPanjang);
+    console.log('Volume balok', panjang, 'x', lebar, 'x', tinggi, 'adalah:', volumeBalok);
+  </script>
+</body>
+</html>
