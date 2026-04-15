@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Toko</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+        .controls form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            border-radius: 6px;
+            min-width: 220px;
+        }
+        .controls label {
+            display: block;
+            font-weight: 600;
+        }
+        .controls input {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .controls button {
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid #333;
+            background: #333;
+            color: white;
+            border-radius: 4px;
+        }
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Daftar Produk Toko</h1>
+
+    <div class="controls">
+        <form id="formTambahProduk">
+            <label>
+                Nama Produk:
+                <input type="text" id="namaProduk" required>
+            </label>
+            <label>
+                Harga (Rp):
+                <input type="number" id="hargaProduk" required min="0">
+            </label>
+            <label>
+                Stok:
+                <input type="number" id="stokProduk" required min="0">
+            </label>
+            <button type="submit">Tambah Produk</button>
+        </form>
+
+        <form id="formHapusProduk">
+            <label>
+                Hapus Produk berdasarkan ID:
+                <input type="number" id="hapusIdProduk" required min="1">
+            </label>
+            <button type="submit">Hapus Produk</button>
+        </form>
+
+        <div>
+            <button id="tombolTampilkanProduk">Tampilkan Produk</button>
+        </div>
+    </div>
+
+    <pre id="output"></pre>
+
+    <script>
+        // 1. Inisialisasi array produkToko
+        let produkToko = [
+            { id: 1, nama: "Laptop", harga: 7000000, stok: 5 },
+            { id: 2, nama: "Mouse", harga: 200000, stok: 10 },
+            { id: 3, nama: "Keyboard", harga: 350000, stok: 7 }
+        ];
+
+        // 2. Fungsi untuk menambah produk baru
+        function tambahProduk(nama, harga, stok) {
+            const idBaru = produkToko.length > 0 ? produkToko[produkToko.length - 1].id + 1 : 1;
+            const produkBaru = { id: idBaru, nama, harga, stok };
+            produkToko.push(produkBaru);
+            console.log(`Produk "${nama}" berhasil ditambahkan.`);
+            tampilkanProduk();
+        }
+
+        // 3. Fungsi untuk menghapus produk berdasarkan ID
+        function hapusProduk(id) {
+            const jumlahAwal = produkToko.length;
+            produkToko = produkToko.filter(produk => produk.id !== id);
+            if (produkToko.length < jumlahAwal) {
+                console.log(`Produk dengan ID ${id} berhasil dihapus.`);
+            } else {
+                console.log(`Produk dengan ID ${id} tidak ditemukan.`);
+            }
+            tampilkanProduk();
+        }
+
+        // 4. Fungsi untuk menampilkan daftar produk
+        function tampilkanProduk() {
+            const output = document.getElementById('output');
+            let teks = '=== Daftar Produk Toko ===\n';
+
+            if (produkToko.length === 0) {
+                teks += 'Toko tidak memiliki produk.\n';
+            } else {
+                produkToko.forEach(produk => {
+                    teks += `ID: ${produk.id} | Nama: ${produk.nama} | Harga: Rp${produk.harga.toLocaleString()} | Stok: ${produk.stok}\n`;
+                });
+            }
+
+            teks += '---------------------------';
+            output.textContent = teks;
+            console.log(teks);
+        }
+
+        document.getElementById('formTambahProduk').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById('namaProduk').value.trim();
+            const harga = Number(document.getElementById('hargaProduk').value);
+            const stok = Number(document.getElementById('stokProduk').value);
+
+            if (nama === '' || isNaN(harga) || isNaN(stok)) {
+                alert('Lengkapi data produk dengan benar.');
+                return;
+            }
+
+            tambahProduk(nama, harga, stok);
+            this.reset();
+        });
+
+        document.getElementById('formHapusProduk').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const id = Number(document.getElementById('hapusIdProduk').value);
+            if (isNaN(id) || id < 1) {
+                alert('Masukkan ID produk yang valid.');
+                return;
+            }
+
+            hapusProduk(id);
+            this.reset();
+        });
+
+        document.getElementById('tombolTampilkanProduk').addEventListener('click', function() {
+            tampilkanProduk();
+        });
+
+        tampilkanProduk();
+    </script>
+</body>
+</html>
