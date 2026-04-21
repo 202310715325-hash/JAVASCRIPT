@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Produk</title>
+</head>
+<body>
+
+<h2>Daftar Produk</h2>
+
+<ul id="listProduk"></ul>
+
+<input type="text" id="namaProduk" placeholder="Nama Produk">
+<input type="number" id="hargaProduk" placeholder="Harga">
+<button id="tambahBtn">Tambah Produk</button>
+
+<script>
+// Data awal (minimal 5)
+let produk = [
+  { id: 1, nama: "Laptop", harga: 12000000 },
+  { id: 2, nama: "Smartphone", harga: 5000000 },
+  { id: 3, nama: "Tablet", harga: 3000000 },
+  { id: 4, nama: "Headphone", harga: 500000 },
+  { id: 5, nama: "Keyboard", harga: 250000 }
+];
+
+// Menampilkan produk
+function tampilkanProduk() {
+  const list = document.getElementById("listProduk");
+  list.innerHTML = "";
+
+  produk.forEach(({ id, nama, harga }) => { // destructuring
+    const li = document.createElement("li");
+    li.innerHTML = `${nama} - Rp${harga} 
+      <button onclick="hapusProduk(${id})">Hapus</button>`;
+    list.appendChild(li);
+  });
+}
+
+// Tambah produk
+function tambahProduk(nama, harga) {
+  const idBaru = produk.length + 1;
+
+  const produkBaru = { id: idBaru, nama, harga };
+
+  produk = [...produk, produkBaru]; // spread operator
+
+  tampilkanProduk();
+}
+
+// Hapus produk
+function hapusProduk(id) {
+  produk = produk.filter(p => p.id !== id);
+  tampilkanProduk();
+}
+
+// Rest parameter contoh (optional tambahan)
+function tambahBanyakProduk(...dataProduk) {
+  produk = [...produk, ...dataProduk];
+  tampilkanProduk();
+}
+
+// Event Listener
+document.getElementById("tambahBtn").addEventListener("click", () => {
+  const nama = document.getElementById("namaProduk").value;
+  const harga = parseInt(document.getElementById("hargaProduk").value);
+
+  if (nama && harga) {
+    tambahProduk(nama, harga);
+  }
+});
+
+// Tampilkan pertama kali
+tampilkanProduk();
+</script>
+
+</body>
+</html>
